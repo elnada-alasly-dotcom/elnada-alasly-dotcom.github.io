@@ -319,7 +319,7 @@ clrBtns.forEach(k=>{const b=$(k);b.dataset.t=b.textContent;b.onclick=()=>{
 
 function msg(){
  const d=new Date(),L=[];
- L.push("*طلب جديد – الندى الأصلي*","التاريخ: "+d.toLocaleDateString("en-GB")+" "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}),"");
+ L.push("*طلب جديد – الندى الأصلي*","","رابط الطلب (لتحميله Excel):",orderLink(),"","التاريخ: "+d.toLocaleDateString("en-GB")+" "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}),"");
  if($("#cn").value.trim())L.push("الاسم: "+$("#cn").value.trim());
  L.push("الموبايل: "+$("#cp").value.trim());
  const cc=$("#cc").value.trim();if(cc)L.push("كود العميل: "+cc);
@@ -329,7 +329,6 @@ function msg(){
  L.push("","*الإجمالي: "+fmt(totals().t)+" ج.م*");
  L.push("","*طرق الدفع:*","بنك مصر – شركة تي ام اس للاستيراد والتصدير: 2750240000007330","البريد المصري – شركة تي ام اس للاستيراد والتصدير: 0706212004192818","الدفع بالـ QR (ميزة) بعمولة 0.75% يأخذها البنك.");
  try{if(window.claude&&/^https:/.test(location.origin))L.push("صورة QR الدفع: "+location.origin+"/_blob/e00cc56519705e8e4a5f564542645b2b")}catch(e){}
- L.push("","رابط الطلب (لتحميله Excel):",orderLink());
  return L.join("\n");
 }
 function check(){
